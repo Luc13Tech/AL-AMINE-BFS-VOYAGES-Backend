@@ -1,0 +1,44 @@
+# Configuration Render (facultative : le service peut aussi être créé à la main).
+services:
+  - type: web
+    name: al-amine-bfs-voyages-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGODB_URI
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: al-amine-bfs
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 12h
+      - key: SUPERADMIN_EMAIL
+        value: alaminebfsvoyage@gmail.com
+      - key: SUPERADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://www.alaminebfsservices.com,https://alaminebfsservices.com
+      - key: ALLOW_VERCEL_PREVIEWS
+        value: "true"
+      - key: MAX_UPLOAD_MB
+        value: "100"
+      - key: PUBLIC_SITE_URL
+        value: https://www.alaminebfsservices.com
+      - key: LEGACY_SITE_URL
+        value: https://www.alaminebfsservices.com

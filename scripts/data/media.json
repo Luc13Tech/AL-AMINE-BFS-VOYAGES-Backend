@@ -1,0 +1,274 @@
+{
+ "videos": [
+  {
+   "video": "assets/videos/au-coeur-du-haram.mp4",
+   "title": "Au cœur du Haram",
+   "poster": "assets/videos/posters/au-coeur-du-haram.jpg",
+   "alt": "Un pèlerin enlacé à la Kaaba",
+   "duration": "1:29",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/face-au-haram.mp4",
+   "title": "Sous les ors du sanctuaire",
+   "poster": "assets/videos/posters/face-au-haram.jpg",
+   "alt": "Décor doré à l'intérieur du Haram",
+   "duration": "1:48",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/service-des-repas.mp4",
+   "title": "Le service des repas",
+   "poster": "assets/videos/posters/service-des-repas.jpg",
+   "alt": "Service des repas au buffet pour les pèlerins",
+   "duration": "1:48",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/repas-du-sejour.mp4",
+   "title": "Les repas du séjour",
+   "poster": "assets/videos/posters/repas-du-sejour.jpg",
+   "alt": "Plats chauds servis en buffet pendant le séjour",
+   "duration": "1:27",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/assemblee-pelerins.mp4",
+   "title": "Assemblée de pèlerins",
+   "poster": "assets/img/photos/groupe-kaaba-nuit-1.jpg",
+   "alt": "Pèlerins assis dans une salle de prière",
+   "duration": "0:40",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/sourire-en-ihram.mp4",
+   "title": "Sourire en ihram",
+   "poster": "assets/img/photos/sourire-en-ihram.jpg",
+   "alt": "Pèlerin en ihram souriant à l'intérieur d'un bâtiment",
+   "duration": "0:19",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/entre-pelerins.mp4",
+   "title": "Entre pèlerins",
+   "poster": "assets/img/photos/nabawi-dome.jpg",
+   "alt": "Groupe de pèlerins réunis dans une mosquée",
+   "duration": "0:52",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/pause-du-pelerin.mp4",
+   "title": "La pause du pèlerin",
+   "poster": "assets/img/photos/groupe-arrivee-bagages.jpg",
+   "alt": "Pèlerins en ihram attablés pendant une pause",
+   "duration": "1:03",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/retour-experience.mp4",
+   "title": "Un pèlerin raconte son voyage",
+   "poster": "assets/videos/posters/retour-experience.jpg",
+   "alt": "Un pèlerin en boubou vert raconte son voyage en marchant",
+   "duration": "0:46",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/temoignage-pelerin.mp4",
+   "title": "Témoignage d'un pèlerin",
+   "poster": "assets/videos/posters/temoignage-pelerin.jpg",
+   "alt": "Un pèlerin en boubou vert livre son témoignage",
+   "duration": "1:14",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/au-coeur-de-la-foule.mp4",
+   "title": "Au cœur de la foule",
+   "poster": "assets/videos/posters/au-coeur-de-la-foule.jpg",
+   "alt": "Foule de pèlerins en ihram sous les lustres du Haram",
+   "duration": "2:51",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/deux-pelerins.mp4",
+   "title": "Deux pèlerins en ihram",
+   "poster": "assets/img/photos/groupe-haram-jour.jpg",
+   "alt": "Deux pèlerins vêtus d'ihram dans une mosquée",
+   "duration": "1:27",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/arrivee-a-destination.mp4",
+   "title": "L'arrivée à destination",
+   "poster": "assets/img/photos/groupe-kaaba-nuit-2.jpg",
+   "alt": "Pèlerins avec leurs bagages dans un hall d'arrivée",
+   "duration": "1:18",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/premiers-pas.mp4",
+   "title": "Les premiers pas du séjour",
+   "poster": "assets/img/photos/premiers-pas.jpg",
+   "alt": "Pèlerins progressant dans un hall intérieur",
+   "duration": "0:49",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/priere-de-nuit.mp4",
+   "title": "Prière en assemblée, de nuit",
+   "poster": "assets/videos/posters/priere-de-nuit.jpg",
+   "alt": "Rangées de pèlerins en prière devant une mosquée éclairée la nuit",
+   "duration": "0:22",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/joie-du-pelerin.mp4",
+   "title": "La joie du pèlerin",
+   "poster": "assets/videos/posters/joie-du-pelerin.jpg",
+   "alt": "Un pèlerin souriant dans une rue animée de La Mecque",
+   "duration": "0:36",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/foule-des-fideles.mp4",
+   "title": "La foule des fidèles",
+   "poster": "assets/img/photos/groupe-etape-voyage.jpg",
+   "alt": "Foule de fidèles dans les rues de La Mecque, de nuit",
+   "duration": "1:03",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/sous-les-coupoles.mp4",
+   "title": "Sous les coupoles",
+   "poster": "assets/img/photos/sous-les-coupoles.jpg",
+   "alt": "Pèlerins sous les voûtes dorées du Haram",
+   "duration": "2:00",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/medine-dome-vert.mp4",
+   "title": "Médine, le dôme vert",
+   "poster": "assets/videos/posters/medine-dome-vert.jpg",
+   "alt": "Vue sur le dôme vert et un minaret de Médine",
+   "duration": "0:13",
+   "place": "Médine"
+  },
+  {
+   "video": "assets/videos/portes-du-haram.mp4",
+   "title": "Devant les grilles",
+   "poster": "assets/videos/posters/portes-du-haram.jpg",
+   "alt": "Un pèlerin en boubou devant une grille dorée",
+   "duration": "1:39",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/tour-horloge.mp4",
+   "title": "La tour horloge de La Mecque",
+   "poster": "assets/videos/posters/tour-horloge.jpg",
+   "alt": "Le croissant doré au sommet de la tour horloge de La Mecque",
+   "duration": "0:18",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/lever-du-jour.mp4",
+   "title": "Médine, au lever du jour",
+   "poster": "assets/img/photos/groupe-monument-nuit.jpg",
+   "alt": "Vue sur la mosquée du Prophète et son dôme vert au lever du jour",
+   "duration": "0:19",
+   "place": "Médine"
+  },
+  {
+   "video": "assets/videos/rencontres-de-pelerins.mp4",
+   "title": "Rencontres de pèlerins",
+   "poster": "assets/videos/posters/rencontres-de-pelerins.jpg",
+   "alt": "Pèlerins en tenue de voyage se saluant de nuit",
+   "duration": "2:00",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/esplanade-nuit.mp4",
+   "title": "L'esplanade, de nuit",
+   "poster": "assets/img/photos/groupe-pelerins-ihram.jpg",
+   "alt": "L'esplanade du Haram éclairée la nuit",
+   "duration": "0:33",
+   "place": "La Mecque"
+  },
+  {
+   "video": "assets/videos/sourires-des-pelerins.mp4",
+   "title": "Le sourire des pèlerins",
+   "poster": "assets/videos/posters/sourires-des-pelerins.jpg",
+   "alt": "Pèlerins en ihram souriants dans une salle lumineuse",
+   "duration": "1:56",
+   "place": "Pèlerinage"
+  },
+  {
+   "video": "assets/videos/pelerins-ihram.mp4",
+   "title": "Pèlerins en ihram",
+   "poster": "assets/img/photos/pelerins-ihram.jpg",
+   "alt": "Pèlerins en tenue d'ihram",
+   "duration": "0:42",
+   "place": "Pèlerinage"
+  }
+ ],
+ "photos": [
+  {
+   "image": "assets/img/photos/pelerin-devant-kaaba-nuit.jpg",
+   "caption": "Devant la Kaaba, la nuit",
+   "alt": "Un pèlerin en ihram devant la Kaaba illuminée, la nuit",
+   "tall": true
+  },
+  {
+   "image": "assets/img/photos/groupe-haram-jour.jpg",
+   "caption": "La cour du Haram, La Mecque",
+   "alt": "Le groupe de pèlerins dans la cour du Masjid al-Haram en journée",
+   "tall": false
+  },
+  {
+   "image": "assets/img/photos/groupe-pelerins-ihram.jpg",
+   "caption": "Le groupe en ihram",
+   "alt": "Le groupe de pèlerins en ihram réuni dans la cour du Haram",
+   "tall": false
+  },
+  {
+   "image": "assets/img/photos/groupe-etape-voyage.jpg",
+   "caption": "Une étape du pèlerinage",
+   "alt": "Le groupe de pèlerins et accompagnateurs réuni en extérieur lors d'une étape du voyage",
+   "tall": false
+  },
+  {
+   "image": "assets/img/photos/groupe-monument-nuit.jpg",
+   "caption": "Un monument illuminé, la nuit",
+   "alt": "Le groupe de pèlerins devant un monument illuminé la nuit",
+   "tall": false
+  },
+  {
+   "image": "assets/img/photos/pelerins-kaaba-nuit.jpg",
+   "caption": "Pèlerins près de la Kaaba",
+   "alt": "Des pèlerins en ihram près de la Kaaba, la nuit",
+   "tall": true
+  },
+  {
+   "image": "assets/img/photos/groupe-arrivee-bagages.jpg",
+   "caption": "L'arrivée du groupe",
+   "alt": "Le groupe de pèlerins à l'arrivée avec les bagages",
+   "tall": false
+  },
+  {
+   "image": "assets/img/photos/groupe-kaaba-nuit-1.jpg",
+   "caption": "Le groupe devant la Kaaba",
+   "alt": "Le groupe de pèlerins posant devant la Kaaba la nuit",
+   "tall": false
+  },
+  {
+   "image": "assets/img/photos/groupe-kaaba-nuit-2.jpg",
+   "caption": "Souvenir devant la Kaaba",
+   "alt": "Souvenir du groupe de pèlerins devant la Kaaba la nuit",
+   "tall": false
+  },
+  {
+   "image": "assets/img/photos/groupe-mosquee-jour.jpg",
+   "caption": "Devant une mosquée, le jour",
+   "alt": "Le groupe de pèlerins devant une mosquée en journée",
+   "tall": false
+  }
+ ]
+}
