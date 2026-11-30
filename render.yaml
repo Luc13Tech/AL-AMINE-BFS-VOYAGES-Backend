@@ -13,7 +13,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
-        value: 22
+        value: 24
       - key: MONGODB_URI
         sync: false
       - key: CLOUDINARY_CLOUD_NAME
@@ -33,7 +33,7 @@ services:
       - key: SUPERADMIN_PASSWORD
         sync: false
       - key: CORS_ORIGINS
-        value: https://www.alaminebfsservices.com,https://alaminebfsservices.com
+        value: https://www.alaminebfsservices.com,https://alaminebfsservices.com,https://gestion.alaminebfsservices.com
       - key: ALLOW_VERCEL_PREVIEWS
         value: "true"
       - key: MAX_UPLOAD_MB

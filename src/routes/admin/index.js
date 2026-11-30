@@ -15,6 +15,7 @@ import settingsRoutes from './settings.js';
 import pageRoutes from './pages.js';
 import userRoutes from './users.js';
 import dashboardRoutes from './dashboard.js';
+import systemRoutes from './system.js';
 
 const router = Router();
 
@@ -70,6 +71,7 @@ router.use('/media', content, mediaRoutes);
 router.use('/pages', content, pageRoutes);
 router.use('/settings', content, settingsRoutes);
 router.use('/users', requireRole(), userRoutes); // super-administrateur uniquement
+router.use('/system', requireRole(), systemRoutes); // import du site actuel : super-administrateur
 
 /** Journal des actions. */
 router.get('/audit', requireRole('admin'), async (req, res) => {

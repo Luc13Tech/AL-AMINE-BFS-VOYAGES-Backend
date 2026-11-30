@@ -11,7 +11,7 @@ Elle fournit au site tous ses contenus (en **français, anglais et arabe**), enr
 
 | Élément | Choix |
 |---|---|
-| Serveur | Node.js ≥ 20, Express 5 (modules ES) |
+| Serveur | Node.js 24 LTS, Express 5 (modules ES) |
 | Base de données | MongoDB Atlas (Mongoose 8) |
 | Médias | Cloudinary (photos et vidéos) |
 | Sécurité | Helmet, CORS limité aux domaines du site, limites de requêtes, mots de passe bcrypt, sessions JWT, nettoyage des données reçues, validation Zod |
@@ -66,8 +66,8 @@ Le modèle complet est dans `.env.example`. Aucune clé n'est écrite dans le co
 3. Renseigner les variables d'environnement ci-dessus.
 4. Déployer. Au premier démarrage, le super-administrateur est créé automatiquement (voir les logs).
 5. Vérifier : `https://<service>.onrender.com/api/health` doit répondre `"database": "connectée"`.
-6. Reprendre le contenu du site actuel (une seule fois) : onglet **Shell** de Render → `npm run seed:content`.
-   Le script n'efface rien et ignore ce qui existe déjà ; il liste les fichiers absents du site actuel.
+6. Reprendre le contenu du site actuel (avant de remplacer l'ancien site) : bouton **« Importer le contenu du site actuel »** dans l'admin (super-admin), ou `npm run seed:content` en ligne de commande.
+   L'import n'efface rien et ignore ce qui existe déjà ; il liste les fichiers absents du site actuel.
 7. Plus tard : sous-domaine `api.alaminebfsservices.com` (Render → Settings → Custom Domains).
 
 ## API publique (`/api`)
@@ -126,6 +126,7 @@ Après 5 échecs, le compte est bloqué 15 minutes.
 | `GET /quotes` · `GET /quotes/export.csv` · `GET/PATCH/DELETE /quotes/:id` | Demandes de devis |
 | `GET/POST /users` · `PATCH/DELETE /users/:id` | Comptes de l'équipe (super-admin) |
 | `GET /audit` | Journal de toutes les actions |
+| `GET/POST /system/import-legacy` | Import du contenu du site actuel, en arrière-plan, avec suivi (super-admin) |
 
 ### Ajouter des photos ou des vidéos depuis un formulaire
 
