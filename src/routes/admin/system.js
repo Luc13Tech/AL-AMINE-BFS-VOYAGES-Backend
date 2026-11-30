@@ -3,10 +3,30 @@ import env from '../../config/env.js';
 import { cloudinaryReady } from '../../config/cloudinary.js';
 import ApiError from '../../utils/ApiError.js';
 import { audit } from '../../services/audit.js';
+import { requireRole } from '../../middleware/auth.js';
 import { importState, runLegacyImport } from '../../services/legacyImport.js';
+import { rebuildState, scheduleRebuild } from '../../services/siteRebuild.js';
 
-/** Outils réservés au super-administrateur. */
+/** Outils système : reconstruction du site (admin) et import du site actuel (super-administrateur). */
 const router = Router();
+
+/** État de la mise à jour du site public. */
+router.get('/site', (req, res) => {
+  res.json({ ok: true, data: { ...rebuildState, delaySeconds: env.siteRebuildDelay, site: env.publicSiteUrl } });
+});
+
+/** Bouton « Mettre le site à jour maintenant ». */
+router.post('/site/rebuild', async (req, res) => {
+  if (!rebuildState.configured) {
+    throw ApiError.badRequest('Mise à jour automatique non configurée : ajoutez VERCEL_DEPLOY_HOOK sur Render.');
+  }
+  scheduleRebuild('manuelle', { now: true });
+  await audit(req, { action: 'rebuild', entity: 'system', label: 'Mise à jour du site demandée' });
+  res.status(202).json({ ok: true, message: 'Mise à jour lancée : le site sera à jour dans 1 à 2 minutes.', data: rebuildState });
+});
+
+const superadmin = requireRole();
+router.use('/import-legacy', superadmin);
 
 /** État de l'import du contenu du site actuel. */
 router.get('/import-legacy', (req, res) => {

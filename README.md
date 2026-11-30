@@ -55,6 +55,8 @@ scripts/
 | `JWT_EXPIRES_IN` | non | Durée d'une session (défaut `12h`) |
 | `MAX_UPLOAD_MB` | non | Taille max. d'un fichier envoyé par le serveur (défaut 100) |
 | `PUBLIC_SITE_URL` | non | Adresse du site public |
+| `VERCEL_DEPLOY_HOOK` | non | « Deploy Hook » Vercel du site public : chaque modification de contenu dans l'admin met le site à jour |
+| `SITE_REBUILD_DELAY` | non | Secondes d'attente après la dernière modification avant la mise à jour (60 par défaut) |
 | `LEGACY_SITE_URL` | non | Adresse du site actuel pour la reprise des médias |
 | `IMPORT_ON_START` | non | `true` : reprend automatiquement le contenu du site actuel au démarrage si la base est vide |
 
@@ -127,6 +129,7 @@ Après 5 échecs, le compte est bloqué 15 minutes.
 | `GET /quotes` · `GET /quotes/export.csv` · `GET/PATCH/DELETE /quotes/:id` | Demandes de devis |
 | `GET/POST /users` · `PATCH/DELETE /users/:id` | Comptes de l'équipe (super-admin) |
 | `GET /audit` | Journal de toutes les actions |
+| `GET /system/site` · `POST /system/site/rebuild` | État de la mise à jour du site public · mise à jour immédiate (admin) |
 | `GET/POST /system/import-legacy` | Import du contenu du site actuel, en arrière-plan, avec suivi (super-admin) |
 
 ### Ajouter des photos ou des vidéos depuis un formulaire

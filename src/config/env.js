@@ -36,6 +36,8 @@ const env = {
 
   publicSiteUrl: (process.env.PUBLIC_SITE_URL || 'https://www.alaminebfsservices.com').replace(/\/$/, ''),
   importOnStart: String(process.env.IMPORT_ON_START || 'false') === 'true',
+  vercelDeployHook: (process.env.VERCEL_DEPLOY_HOOK || '').trim(),
+  siteRebuildDelay: Math.min(900, Math.max(0, Number(process.env.SITE_REBUILD_DELAY ?? 60) || 0)),
   legacySiteUrl: (process.env.LEGACY_SITE_URL || 'https://www.alaminebfsservices.com').replace(/\/$/, ''),
 };
 

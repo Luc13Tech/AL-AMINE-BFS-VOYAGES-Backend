@@ -40,5 +40,9 @@ services:
         value: "100"
       - key: PUBLIC_SITE_URL
         value: https://www.alaminebfsservices.com
+      - key: VERCEL_DEPLOY_HOOK
+        sync: false
+      - key: SITE_REBUILD_DELAY
+        value: "60"
       - key: LEGACY_SITE_URL
         value: https://www.alaminebfsservices.com

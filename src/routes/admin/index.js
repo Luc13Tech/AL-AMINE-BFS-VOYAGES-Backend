@@ -16,6 +16,7 @@ import pageRoutes from './pages.js';
 import userRoutes from './users.js';
 import dashboardRoutes from './dashboard.js';
 import systemRoutes from './system.js';
+import { rebuildOnContentChange } from '../../services/siteRebuild.js';
 
 const router = Router();
 
@@ -29,6 +30,9 @@ router.use('/auth', authRoutes);
 
 // Tout le reste exige une session administrateur.
 router.use(requireAuth);
+
+// Toute modification d'un contenu public reconstruit le site (regroupé, voir siteRebuild.js).
+router.use(rebuildOnContentChange);
 
 const content = requireRole('admin'); // contenus du site : admin et super-admin
 const team = requireRole('admin', 'conseiller'); // dossiers clients : toute l'équipe
@@ -71,7 +75,7 @@ router.use('/media', content, mediaRoutes);
 router.use('/pages', content, pageRoutes);
 router.use('/settings', content, settingsRoutes);
 router.use('/users', requireRole(), userRoutes); // super-administrateur uniquement
-router.use('/system', requireRole(), systemRoutes); // import du site actuel : super-administrateur
+router.use('/system', requireRole('admin'), systemRoutes); // reconstruction du site : admin ; import : super-administrateur
 
 /** Journal des actions. */
 router.get('/audit', requireRole('admin'), async (req, res) => {

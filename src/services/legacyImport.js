@@ -19,6 +19,7 @@ import Offer from '../models/Offer.js';
 import Service from '../models/Service.js';
 import Media from '../models/Media.js';
 import { Testimonial, Faq, TeamMember } from '../models/Content.js';
+import { scheduleRebuild } from './siteRebuild.js';
 import * as content from '../data/legacy-content.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -345,6 +346,7 @@ export async function runLegacyImport({ onStep } = {}) {
     step('FAQ, témoignages, équipe');
     await seedSimple();
     step('Terminé');
+    scheduleRebuild('import', { now: true });
     importState.report = { ...report, mode: useCloudinary ? 'cloudinary' : 'liens du site actuel', source: env.legacySiteUrl };
     return importState.report;
   } catch (err) {
