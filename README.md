@@ -56,6 +56,7 @@ scripts/
 | `MAX_UPLOAD_MB` | non | Taille max. d'un fichier envoyé par le serveur (défaut 100) |
 | `PUBLIC_SITE_URL` | non | Adresse du site public |
 | `LEGACY_SITE_URL` | non | Adresse du site actuel pour la reprise des médias |
+| `IMPORT_ON_START` | non | `true` : reprend automatiquement le contenu du site actuel au démarrage si la base est vide |
 
 Le modèle complet est dans `.env.example`. Aucune clé n'est écrite dans le code.
 
@@ -66,7 +67,7 @@ Le modèle complet est dans `.env.example`. Aucune clé n'est écrite dans le co
 3. Renseigner les variables d'environnement ci-dessus.
 4. Déployer. Au premier démarrage, le super-administrateur est créé automatiquement (voir les logs).
 5. Vérifier : `https://<service>.onrender.com/api/health` doit répondre `"database": "connectée"`.
-6. Reprendre le contenu du site actuel (avant de remplacer l'ancien site) : bouton **« Importer le contenu du site actuel »** dans l'admin (super-admin), ou `npm run seed:content` en ligne de commande.
+6. Reprendre le contenu du site actuel (avant de remplacer l'ancien site) : bouton **« Importer le contenu du site actuel »** dans l'admin (super-admin), ou `npm run seed:content` en ligne de commande, ou `IMPORT_ON_START=true` puis redémarrage. Les textes sont importés en français, anglais et arabe.
    L'import n'efface rien et ignore ce qui existe déjà ; il liste les fichiers absents du site actuel.
 7. Plus tard : sous-domaine `api.alaminebfsservices.com` (Render → Settings → Custom Domains).
 

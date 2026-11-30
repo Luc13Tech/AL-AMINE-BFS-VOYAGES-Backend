@@ -35,6 +35,7 @@ const env = {
   maxUploadMb: Math.max(1, Number(process.env.MAX_UPLOAD_MB) || 100),
 
   publicSiteUrl: (process.env.PUBLIC_SITE_URL || 'https://www.alaminebfsservices.com').replace(/\/$/, ''),
+  importOnStart: String(process.env.IMPORT_ON_START || 'false') === 'true',
   legacySiteUrl: (process.env.LEGACY_SITE_URL || 'https://www.alaminebfsservices.com').replace(/\/$/, ''),
 };
 

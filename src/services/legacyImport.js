@@ -13,7 +13,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import env from '../config/env.js';
 import { cloudinary, cloudinaryReady, folderFor, videoPosterUrl } from '../config/cloudinary.js';
-import { fr } from '../utils/i18n.js';
 import Settings from '../models/Settings.js';
 import Page from '../models/Page.js';
 import Offer from '../models/Offer.js';
@@ -24,6 +23,13 @@ import * as content from '../data/legacy-content.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const legacy = JSON.parse(fs.readFileSync(path.join(here, '../data/legacy-media.json'), 'utf8'));
+const translations = JSON.parse(fs.readFileSync(path.join(here, '../data/legacy-translations.json'), 'utf8'));
+
+/** Texte en 3 langues : français d'origine + traductions anglaise et arabe. */
+const L = (text = '') => {
+  const t = translations[text] || {};
+  return { fr: text || '', en: t.en || '', ar: t.ar || '' };
+};
 
 // État de l'import en cours (un seul à la fois).
 let report;
@@ -117,20 +123,20 @@ const item = (m, alt) =>
     width: m.width,
     height: m.height,
     duration: m.duration,
-    alt: fr(alt || m.alt?.fr || ''),
-    caption: fr(alt || m.caption?.fr || ''),
+    alt: L(alt || m.alt?.fr || ''),
+    caption: L(alt || m.caption?.fr || ''),
   };
 
 async function mediaList(list = [], folder = 'site') {
   const out = [];
   for (const { path: p, alt } of list) {
-    const m = await legacyMedia(p, { folder, meta: { alt: fr(alt) } });
+    const m = await legacyMedia(p, { folder, meta: { alt: L(alt) } });
     if (m) out.push(item(m, alt));
   }
   return out;
 }
 
-const i18nList = (arr = []) => arr.map((t) => fr(t));
+const i18nList = (arr = []) => arr.map((t) => L(t));
 const toSeconds = (d) => {
   const [m, s] = String(d || '').split(':').map(Number);
   return Number.isFinite(m) && Number.isFinite(s) ? m * 60 + s : undefined;
@@ -148,17 +154,17 @@ async function seedSettings() {
   const setIfEmpty = (key, value) => {
     if (isEmpty(s.get(key))) s.set(key, value);
   };
-  setIfEmpty('slogan', fr(c.slogan));
-  setIfEmpty('address', fr(c.address));
-  setIfEmpty('hours', fr(c.hours));
-  setIfEmpty('phones', c.phones.map((p) => ({ ...p, label: fr(p.label) })));
+  setIfEmpty('slogan', L(c.slogan));
+  setIfEmpty('address', L(c.address));
+  setIfEmpty('hours', L(c.hours));
+  setIfEmpty('phones', c.phones.map((p) => ({ ...p, label: L(p.label) })));
   setIfEmpty('whatsappNumber', c.whatsappNumber);
   setIfEmpty('email', c.email);
-  setIfEmpty('stats', c.stats.map((x) => ({ ...x, label: fr(x.label) })));
+  setIfEmpty('stats', c.stats.map((x) => ({ ...x, label: L(x.label) })));
   for (const [k, v] of Object.entries(c.legal)) if (!s.legal?.[k]) s.set(`legal.${k}`, v);
-  if (!s.seo?.title?.fr) s.set('seo', { title: fr(c.seo.title), description: fr(c.seo.description) });
+  if (!s.seo?.title?.fr) s.set('seo', { title: L(c.seo.title), description: L(c.seo.description) });
   if (!s.logo?.url) {
-    const logo = await legacyMedia(c.logo.path, { folder: 'identite', meta: { alt: fr(c.logo.alt) } });
+    const logo = await legacyMedia(c.logo.path, { folder: 'identite', meta: { alt: L(c.logo.alt) } });
     if (logo) s.logo = item(logo, c.logo.alt);
   }
   await s.save();
@@ -176,21 +182,21 @@ async function seedPages() {
       sections.push({
         key: sec.key,
         type: sec.type || 'content',
-        kicker: fr(sec.kicker),
-        title: fr(sec.title),
-        subtitle: fr(sec.subtitle),
-        body: fr(sec.body),
-        note: fr(sec.note),
-        items: (sec.items || []).map((it) => ({ title: fr(it.title), text: fr(it.text), value: it.value || '' })),
-        ctas: (sec.ctas || []).map((c) => ({ label: fr(c.label), url: c.url, style: c.style })),
+        kicker: L(sec.kicker),
+        title: L(sec.title),
+        subtitle: L(sec.subtitle),
+        body: L(sec.body),
+        note: L(sec.note),
+        items: (sec.items || []).map((it) => ({ title: L(it.title), text: L(it.text), value: it.value || '' })),
+        ctas: (sec.ctas || []).map((c) => ({ label: L(c.label), url: c.url, style: c.style })),
         media: await mediaList(sec.media, `pages/${p.slug}`),
         order: i,
       });
     }
     await Page.create({
       slug: p.slug,
-      name: fr(p.name),
-      seo: { title: fr(p.seo?.title), description: fr(p.seo?.description) },
+      name: L(p.name),
+      seo: { title: L(p.seo?.title), description: L(p.seo?.description) },
       sections,
     });
     report.created.push(`page ${p.slug}`);
@@ -206,33 +212,33 @@ async function seedOffers() {
     await Offer.create({
       category: o.category,
       slug: o.slug,
-      title: fr(o.title),
-      kicker: fr(o.kicker),
-      badge: fr(o.badge),
+      title: L(o.title),
+      kicker: L(o.kicker),
+      badge: L(o.badge),
       season: o.season,
-      summary: fr(o.summary),
-      description: fr(o.description),
+      summary: L(o.summary),
+      description: L(o.description),
       departureDate: o.departureDate ? new Date(`${o.departureDate}T00:00:00Z`) : undefined,
       returnDate: o.returnDate ? new Date(`${o.returnDate}T00:00:00Z`) : undefined,
-      dateLabel: fr(o.dateLabel),
-      durationLabel: fr(o.durationLabel),
-      destinations: fr(o.destinations),
+      dateLabel: L(o.dateLabel),
+      durationLabel: L(o.durationLabel),
+      destinations: L(o.destinations),
       highlights: i18nList(o.highlights),
       packages: (o.packages || []).map((p, i) => ({
-        name: fr(p.name),
-        description: fr(p.description),
+        name: L(p.name),
+        description: L(p.description),
         price: p.price,
-        priceLabel: fr(p.priceLabel),
-        board: fr(p.board),
+        priceLabel: L(p.priceLabel),
+        board: L(p.board),
         features: i18nList(p.features),
         highlighted: Boolean(p.highlighted),
         order: i,
       })),
       included: i18nList(o.included),
       excluded: i18nList(o.excluded),
-      program: (o.program || []).map(([title, text], i) => ({ label: fr(`Étape ${i + 1}`), title: fr(title), text: fr(text) })),
-      programNote: fr(o.programNote),
-      pricingNote: fr(o.pricingNote),
+      program: (o.program || []).map(([title, text], i) => ({ label: { fr: `Étape ${i + 1}`, en: `Step ${i + 1}`, ar: `المرحلة ${i + 1}` }, title: L(title), text: L(text) })),
+      programNote: L(o.programNote),
+      pricingNote: L(o.pricingNote),
       media: await mediaList(o.media, 'offres'),
       status: 'published',
       featured: Boolean(o.featured),
@@ -250,16 +256,16 @@ async function seedServices() {
     }
     await Service.create({
       slug: s.slug,
-      title: fr(s.title),
+      title: L(s.title),
       icon: s.icon,
-      summary: fr(s.summary),
-      description: fr(s.description),
+      summary: L(s.summary),
+      description: L(s.description),
       features: i18nList(s.features),
-      delayLabel: fr(s.delayLabel),
-      delayValue: fr(s.delayValue),
+      delayLabel: L(s.delayLabel),
+      delayValue: L(s.delayValue),
       price: s.price,
-      priceLabel: fr(s.priceLabel),
-      note: fr(s.note),
+      priceLabel: L(s.priceLabel),
+      note: L(s.note),
       status: 'published',
       featured: true,
       order: s.order,
@@ -270,29 +276,29 @@ async function seedServices() {
 
 async function seedSimple() {
   if (!(await Faq.countDocuments())) {
-    await Faq.insertMany(content.faqs.map(([page, q, a], i) => ({ page, question: fr(q), answer: fr(a), order: i })));
+    await Faq.insertMany(content.faqs.map(([page, q, a], i) => ({ page, question: L(q), answer: L(a), order: i })));
     report.created.push(`${content.faqs.length} questions fréquentes`);
   } else report.skipped.push('FAQ (déjà présentes)');
 
   if (!(await Testimonial.countDocuments())) {
-    await Testimonial.insertMany(content.testimonials.map((t, i) => ({ name: t.name, text: fr(t.text), order: i })));
+    await Testimonial.insertMany(content.testimonials.map((t, i) => ({ name: t.name, text: L(t.text), order: i })));
     report.created.push(`${content.testimonials.length} témoignages`);
   } else report.skipped.push('témoignages (déjà présents)');
 
   if (!(await TeamMember.countDocuments())) {
-    await TeamMember.insertMany(content.team.map((t, i) => ({ name: fr(t.name), bio: fr(t.bio), order: i })));
+    await TeamMember.insertMany(content.team.map((t, i) => ({ name: L(t.name), bio: L(t.bio), order: i })));
     report.created.push(`${content.team.length} pôles de l'équipe`);
   } else report.skipped.push('équipe (déjà présente)');
 }
 
 async function seedGalleries() {
   for (const [i, p] of legacy.photos.entries()) {
-    const m = await legacyMedia(p.image, { folder: 'galerie-photos', meta: { gallery: 'photos', caption: fr(p.caption), alt: fr(p.alt), title: fr(p.caption), tall: p.tall, order: i } });
+    const m = await legacyMedia(p.image, { folder: 'galerie-photos', meta: { gallery: 'photos', caption: L(p.caption), alt: L(p.alt), title: L(p.caption), tall: p.tall, order: i } });
     if (m && m.gallery === 'none') {
       m.gallery = 'photos';
-      m.caption = fr(p.caption);
-      m.alt = fr(p.alt);
-      m.title = fr(p.caption);
+      m.caption = L(p.caption);
+      m.alt = L(p.alt);
+      m.title = L(p.caption);
       m.tall = p.tall;
       m.order = i;
       await m.save();
@@ -303,7 +309,7 @@ async function seedGalleries() {
       type: 'video',
       folder: 'galerie-videos',
       poster: v.poster,
-      meta: { gallery: 'videos', title: fr(v.title), alt: fr(v.alt), place: fr(v.place), duration: toSeconds(v.duration), order: i },
+      meta: { gallery: 'videos', title: L(v.title), alt: L(v.alt), place: L(v.place), duration: toSeconds(v.duration), order: i },
     });
   }
 }
